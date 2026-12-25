@@ -1,0 +1,260 @@
+/* ============================================================================
+   StudyPal Three-Layer Design Token Architecture
+   Layer 1: Primitive  -> raw values
+   Layer 2: Semantic   -> theme-aware purpose aliases (Light & Dark)
+   Layer 3: Component  -> component-scoped references
+   ============================================================================ */
+
+/* === LAYER 1: PRIMITIVES === */
+:root {
+  /* Indigo (Primary) */
+  --p-indigo-50: #eef2ff;
+  --p-indigo-100: #e0e7ff;
+  --p-indigo-200: #c7d2fe;
+  --p-indigo-300: #a5b4fc;
+  --p-indigo-400: #818cf8;
+  --p-indigo-500: #6366f1;
+  --p-indigo-600: #4f46e5;
+  --p-indigo-700: #4338ca;
+  --p-indigo-800: #3730a3;
+  --p-indigo-900: #312e81;
+  --p-indigo-950: #1e1b4b;
+
+  /* Teal (Accent / Skills / Success) */
+  --p-teal-50: #f0fdfa;
+  --p-teal-100: #ccfbf1;
+  --p-teal-200: #99f6e4;
+  --p-teal-300: #5eead4;
+  --p-teal-400: #2dd4bf;
+  --p-teal-500: #14b8a6;
+  --p-teal-600: #0d9488;
+  --p-teal-700: #0f766e;
+  --p-teal-900: #134e4a;
+  --p-teal-950: #042f2e;
+
+  /* Amber (Warning / Due Soon) */
+  --p-amber-50: #fffbeb;
+  --p-amber-100: #fef3c7;
+  --p-amber-200: #fde68a;
+  --p-amber-300: #fcd34d;
+  --p-amber-400: #fbbf24;
+  --p-amber-500: #f59e0b;
+  --p-amber-600: #d97706;
+  --p-amber-700: #b45309;
+  --p-amber-950: #451a03;
+
+  /* Red (Danger / Overdue) */
+  --p-red-50: #fef2f2;
+  --p-red-100: #fee2e2;
+  --p-red-200: #fecaca;
+  --p-red-300: #fca5a5;
+  --p-red-400: #f87171;
+  --p-red-500: #ef4444;
+  --p-red-600: #dc2626;
+  --p-red-700: #b91c1c;
+  --p-red-950: #450a0a;
+
+  /* Neutrals */
+  --p-white: #ffffff;
+  --p-black: #000000;
+  --p-light-canvas: #f7f8fc;
+  --p-light-subtle: #f1f3f9;
+  --p-light-hover: #eaedf6;
+  --p-light-border: #e2e6f0;
+  --p-light-border-strong: #cbd5e1;
+  --p-light-text: #0f172a;
+  --p-light-text-secondary: #475569;
+  --p-light-text-muted: #64748b;
+
+  --p-dark-canvas: #0b1020;
+  --p-dark-surface: #12182b;
+  --p-dark-elevated: #171f36;
+  --p-dark-subtle: #1a2238;
+  --p-dark-hover: #212c47;
+  --p-dark-border: #24304f;
+  --p-dark-border-strong: #334166;
+  --p-dark-text: #f1f5f9;
+  --p-dark-text-secondary: #a8b4c8;
+  --p-dark-text-muted: #7c8aa5;
+
+  /* Typography */
+  --p-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* 8px Spacing Rhythm (with 4px micro step) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Radii */
+  --radius-sm: 0.5rem;     /* 8px */
+  --radius-md: 0.625rem;   /* 10px */
+  --radius-lg: 1rem;       /* 16px */
+  --radius-xl: 1.25rem;    /* 20px */
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* === LAYER 2: SEMANTIC TOKENS (LIGHT DEFAULT) === */
+:root {
+  color-scheme: light;
+
+  --color-bg: var(--p-light-canvas);
+  --color-surface: var(--p-white);
+  --color-surface-elevated: var(--p-white);
+  --color-surface-subtle: var(--p-light-subtle);
+  --color-surface-hover: var(--p-light-hover);
+
+  --color-border: var(--p-light-border);
+  --color-border-strong: var(--p-light-border-strong);
+
+  --color-text: var(--p-light-text);
+  --color-text-secondary: var(--p-light-text-secondary);
+  --color-text-muted: var(--p-light-text-muted);
+  --color-text-inverse: var(--p-white);
+
+  --color-primary: var(--p-indigo-600);
+  --color-primary-hover: var(--p-indigo-700);
+  --color-primary-soft: var(--p-indigo-50);
+  --color-primary-border: var(--p-indigo-200);
+  --color-primary-text: var(--p-indigo-700);
+  --color-primary-fg: var(--p-white);
+
+  --color-accent: var(--p-teal-600);
+  --color-accent-hover: var(--p-teal-700);
+  --color-accent-soft: var(--p-teal-50);
+  --color-accent-border: var(--p-teal-200);
+  --color-accent-text: var(--p-teal-700);
+
+  --color-warning: var(--p-amber-600);
+  --color-warning-soft: var(--p-amber-50);
+  --color-warning-border: var(--p-amber-200);
+  --color-warning-text: var(--p-amber-700);
+
+  --color-danger: var(--p-red-600);
+  --color-danger-hover: var(--p-red-700);
+  --color-danger-soft: var(--p-red-50);
+  --color-danger-border: var(--p-red-200);
+  --color-danger-text: var(--p-red-700);
+  --color-danger-fg: var(--p-white);
+
+  --color-focus: var(--p-indigo-600);
+  --color-scrim: rgb(15 23 42 / 0.48);
+
+  --color-chart-1: var(--p-indigo-600);
+  --color-chart-2: var(--p-teal-600);
+  --color-chart-3: var(--p-amber-600);
+  --color-chart-4: var(--p-indigo-400);
+  --color-chart-5: var(--p-teal-400);
+  --color-chart-grid: var(--p-light-border);
+
+  --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 8px 24px rgb(15 23 42 / 0.08), 0 2px 6px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 18px 42px rgb(15 23 42 / 0.12), 0 4px 12px rgb(15 23 42 / 0.05);
+  --shadow-primary: 0 8px 20px rgb(79 70 229 / 0.22);
+
+  --font-sans: var(--p-font-sans);
+
+  /* === LAYER 3: COMPONENT TOKENS === */
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-xs);
+  --card-shadow-hover: var(--shadow-md);
+  --card-padding: var(--space-6);
+
+  --btn-radius: var(--radius-md);
+  --btn-min-h: 2.75rem; /* 44px touch target */
+  --input-bg: var(--color-surface);
+  --input-border: var(--color-border-strong);
+  --input-radius: var(--radius-md);
+  --input-min-h: 2.75rem;
+
+  --sidebar-width: 15.5rem;
+  --sidebar-collapsed-width: 4.75rem;
+  --topbar-height: 4rem;
+  --bottom-nav-height: 4.25rem;
+}
+
+/* === LAYER 2 OVERRIDES: DARK THEME === */
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--p-dark-canvas);
+  --color-surface: var(--p-dark-surface);
+  --color-surface-elevated: var(--p-dark-elevated);
+  --color-surface-subtle: var(--p-dark-subtle);
+  --color-surface-hover: var(--p-dark-hover);
+
+  --color-border: var(--p-dark-border);
+  --color-border-strong: var(--p-dark-border-strong);
+
+  --color-text: var(--p-dark-text);
+  --color-text-secondary: var(--p-dark-text-secondary);
+  --color-text-muted: var(--p-dark-text-muted);
+  --color-text-inverse: var(--p-dark-canvas);
+
+  --color-primary: var(--p-indigo-500);
+  --color-primary-hover: var(--p-indigo-400);
+  --color-primary-soft: rgb(99 102 241 / 0.16);
+  --color-primary-border: rgb(129 140 248 / 0.34);
+  --color-primary-text: var(--p-indigo-300);
+  --color-primary-fg: var(--p-white);
+
+  --color-accent: var(--p-teal-400);
+  --color-accent-hover: var(--p-teal-300);
+  --color-accent-soft: rgb(45 212 191 / 0.14);
+  --color-accent-border: rgb(45 212 191 / 0.32);
+  --color-accent-text: var(--p-teal-300);
+
+  --color-warning: var(--p-amber-400);
+  --color-warning-soft: rgb(251 191 36 / 0.14);
+  --color-warning-border: rgb(251 191 36 / 0.32);
+  --color-warning-text: var(--p-amber-300);
+
+  --color-danger: var(--p-red-400);
+  --color-danger-hover: var(--p-red-300);
+  --color-danger-soft: rgb(248 113 113 / 0.14);
+  --color-danger-border: rgb(248 113 113 / 0.32);
+  --color-danger-text: var(--p-red-300);
+  --color-danger-fg: var(--p-dark-canvas);
+
+  --color-focus: var(--p-indigo-400);
+  --color-scrim: rgb(2 6 23 / 0.72);
+
+  --color-chart-1: var(--p-indigo-400);
+  --color-chart-2: var(--p-teal-400);
+  --color-chart-3: var(--p-amber-400);
+  --color-chart-4: var(--p-indigo-300);
+  --color-chart-5: var(--p-teal-300);
+  --color-chart-grid: var(--p-dark-border);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.32);
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 0.36);
+  --shadow-md: 0 10px 28px rgb(0 0 0 / 0.44);
+  --shadow-lg: 0 22px 48px rgb(0 0 0 / 0.56);
+  --shadow-primary: 0 8px 22px rgb(99 102 241 / 0.28);
+
+  --input-bg: var(--p-dark-subtle);
+}

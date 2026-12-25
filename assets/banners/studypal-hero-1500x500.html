@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPal Banner — 1500x500</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 1500px;
+        height: 500px;
+        font-family: 'Inter', system-ui, sans-serif;
+        background: radial-gradient(circle at 82% 28%, rgba(13, 148, 136, 0.28), transparent 46%),
+          radial-gradient(circle at 18% 80%, rgba(79, 70, 229, 0.35), transparent 52%),
+          #0b1020;
+        color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 112px;
+        overflow: hidden;
+      }
+      .left { max-width: 780px; }
+      .brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; margin-bottom: 24px; }
+      h1 { font-size: 62px; line-height: 1.08; letter-spacing: -0.025em; }
+      p { margin-top: 18px; font-size: 22px; color: #a8b4c8; line-height: 1.45; }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        height: 56px;
+        padding: 0 28px;
+        border-radius: 12px;
+        background: #4f46e5;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 28px;
+      }
+      .card {
+        width: 390px;
+        background: #12182b;
+        border: 1px solid #24304f;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #1a2238; border-radius: 12px; margin-top: 12px; font-size: 16px; }
+      .row strong { color: #2dd4bf; font-variant-numeric: tabular-nums; }
+      .kicker { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #818cf8; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="left">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+          <path d="M9 11.5C9 10.12 10.12 9 11.5 9H16C17.1 9 18 9.9 18 11V23C18 22.17 17.33 21.5 16.5 21.5H11.5C10.12 21.5 9 20.38 9 19V11.5Z" fill="#fff"/>
+          <path d="M23 11.5C23 10.12 21.88 9 20.5 9H18V21.5H20.5C21.88 21.5 23 20.38 23 19V11.5Z" fill="#5EEAD4"/>
+        </svg>
+        StudyPal
+      </div>
+      <h1>Know exactly what to study today.</h1>
+      <p>Explainable daily plans balancing exams, assignments, and career skills.</p>
+      <div class="cta">Start planning free</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Today's Ranked Plan · Sample</div>
+      <div class="row"><span>1. Maths exam</span><strong>120 min</strong></div>
+      <div class="row"><span>2. Programming exam</span><strong>60 min</strong></div>
+      <div class="row"><span>3. Networks task</span><strong>60 min</strong></div>
+    </div>
+  </body>
+</html>
